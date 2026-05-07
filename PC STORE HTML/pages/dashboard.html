@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your CoreMart dashboard — track orders, manage wishlist and account settings.">
+  <title>Dashboard — CoreMart</title>
+  <link rel="stylesheet" href="../cssFile/globalStyles.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="../index.html" id="logo">⚡ CoreMart</a>
+  <ul id="nav-menu">
+    <li><a href="../index.html">Home</a></li>
+    <li class="dropdown">
+      <a href="products.html">Products ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="products.html?cat=cpu">CPUs</a></li>
+        <li><a href="products.html?cat=gpu">GPUs</a></li>
+        <li><a href="products.html?cat=ram">RAM</a></li>
+        <li><a href="products.html?cat=storage">Storage</a></li>
+      </ul>
+    </li>
+    <li><a href="compare.html">Compare</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div>
+    <a href="cart.html">🛒 <span id="cart-badge"></span></a>
+    <button id="theme-btn" class="border-button sm-button" onclick="toggleDarkMode()">🌙 Dark</button>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- WELCOME BANNER -->
+  <div class="welcome-banner">
+    <div>
+      <h1>👋 Welcome back, John!</h1>
+      <p>Member since January 2024 · Gold Member</p>
+    </div>
+    <div>
+      <a href="products.html"><button class="border-button">Browse Products</button></a>
+      <a href="cart.html"><button data-accent>View Cart</button></a>
+    </div>
+  </div>
+
+  <!-- STAT CARDS -->
+  <div class="card-container stat-cards">
+    <div class="card stat-card blue">
+      <div class="stat-icon">📦</div>
+      <h3>14</h3>
+      <p>Total Orders</p>
+    </div>
+    <div class="card stat-card orange">
+      <div class="stat-icon">❤️</div>
+      <h3>7</h3>
+      <p>Wishlist Items</p>
+    </div>
+    <div class="card stat-card green">
+      <div class="stat-icon">💰</div>
+      <h3>$4,280</h3>
+      <p>Total Spent</p>
+    </div>
+    <div class="card stat-card gold">
+      <div class="stat-icon">⭐</div>
+      <h3>Gold</h3>
+      <p>Membership Tier</p>
+    </div>
+  </div>
+
+  <!-- ORDERS TABLE -->
+  <h2>Recent Orders</h2>
+  <div class="table-container">
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>#CM-10042</td>
+          <td>Intel Core i9-13900K</td>
+          <td>CPU</td>
+          <td>Apr 20, 2026</td>
+          <td>$579.00</td>
+          <td><span class="badge badge-green">Delivered</span></td>
+          <td><button class="tiny-button border-button">Track</button></td>
+        </tr>
+        <tr>
+          <td>#CM-10038</td>
+          <td>NVIDIA RTX 4080 Super</td>
+          <td>GPU</td>
+          <td>Apr 15, 2026</td>
+          <td>$999.00</td>
+          <td><span class="badge badge-green">Delivered</span></td>
+          <td><button class="tiny-button border-button">Track</button></td>
+        </tr>
+        <tr>
+          <td>#CM-10035</td>
+          <td>G.Skill Trident Z5 32GB</td>
+          <td>RAM</td>
+          <td>Apr 10, 2026</td>
+          <td>$189.00</td>
+          <td><span class="badge badge-yellow">Shipped</span></td>
+          <td><button class="tiny-button border-button">Track</button></td>
+        </tr>
+        <tr>
+          <td>#CM-10029</td>
+          <td>Samsung 990 Pro 2TB</td>
+          <td>Storage</td>
+          <td>Apr 4, 2026</td>
+          <td>$229.00</td>
+          <td><span class="badge badge-yellow">Shipped</span></td>
+          <td><button class="tiny-button border-button">Track</button></td>
+        </tr>
+        <tr>
+          <td>#CM-10021</td>
+          <td>ASUS ROG Maximus Z790</td>
+          <td>Motherboard</td>
+          <td>Mar 28, 2026</td>
+          <td>$599.00</td>
+          <td><span class="badge badge-red">Processing</span></td>
+          <td><button class="tiny-button border-button">Track</button></td>
+        </tr>
+        <tr>
+          <td>#CM-10014</td>
+          <td>Corsair RM1000x PSU</td>
+          <td>PSU</td>
+          <td>Mar 20, 2026</td>
+          <td>$185.00</td>
+          <td><span class="badge badge-green">Delivered</span></td>
+          <td><button class="tiny-button border-button">Track</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ACCOUNT SETTINGS -->
+  <h2 class="settings-section">Account Settings</h2>
+  <div class="settings-box">
+    <form onsubmit="event.preventDefault();showToast('Settings saved!');">
+      <div>
+        <label for="acc-name">Display Name</label>
+        <input type="text" id="acc-name" value="John Doe">
+      </div>
+      <div>
+        <label for="acc-email">Email</label>
+        <input type="email" id="acc-email" value="john.doe@example.com">
+      </div>
+      <div>
+        <label for="acc-newpass">New Password</label>
+        <input type="password" id="acc-newpass" placeholder="Leave blank to keep current">
+      </div>
+      <button type="submit">Save Changes</button>
+    </form>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-container">
+    <div><h1>⚡ CoreMart</h1><p>Your trusted source for premium PC components.</p></div>
+    <div><h2>Quick Links</h2><a href="../index.html">Home</a><a href="products.html">Products</a><a href="contact.html">Contact</a></div>
+    <div><h2>Account</h2><a href="login.html">Login</a><a href="signup.html">Sign Up</a></div>
+  </div>
+  <p>© 2026 CoreMart. All rights reserved.</p>
+</footer>
+
+<script src="../jsFile/jsFunctions.js"></script>
+</body>
+</html>
+<a href="pages/dashboard.html"></a>
